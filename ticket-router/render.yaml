@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ticket-router
+    runtime: docker
+    plan: free
+    healthCheckPath: /config
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: SEARCH_MODE
+        value: keyword

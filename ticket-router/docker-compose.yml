@@ -1,0 +1,25 @@
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    REDIS_URL: redis://redis:6379/0
+    DATABASE_URL: postgresql://postgres:postgres@postgres:5432/tickets
+  depends_on:
+    redis: {condition: service_healthy}
+    postgres: {condition: service_healthy}
+  restart: unless-stopped
+
+services:
+  web:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+  worker:
+    <<: *app
+    command: celery -A tasks.celery_app worker --loglevel=info
+  redis:
+    image: redis:8
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 3s, retries: 20}
+  postgres:
+    image: postgres:17
+    environment: {POSTGRES_PASSWORD: postgres, POSTGRES_DB: tickets}
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U postgres -d tickets"], interval: 3s, retries: 20}

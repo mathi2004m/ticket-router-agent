@@ -1,0 +1,73 @@
+:root {
+  --ink: #14213d;
+  --muted: #56627a;
+  --ground: #e9eef4;
+  --panel: #fff;
+  --track: #c5cfdd;
+  --line: #2447d8;
+  --hold: #f2a900;
+  --go: #12805c;
+  --stop: #b9302a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+h1, h2, .brand, #route b { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; line-height: 1.02; letter-spacing: -.025em; margin: 0 0 .75rem; max-width: 14ch; }
+h2 { font-size: 1.3rem; margin: 0; }
+header, main { max-width: 1040px; margin: auto; padding: 1.25rem; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.brand { font-size: 1.25rem; }
+header form { display: flex; gap: .5rem; align-items: center; }
+input, textarea { font: inherit; color: inherit; border: 2px solid var(--track); border-radius: 6px; padding: .55rem .75rem; background: var(--panel); }
+textarea { width: 100%; resize: vertical; font-size: 1.1rem; }
+button { font: inherit; cursor: pointer; border: 2px solid var(--ink); border-radius: 999px; padding: .45rem 1.1rem; background: transparent; color: var(--ink); }
+button:disabled { opacity: .5; cursor: wait; }
+.primary { background: var(--line); border-color: var(--line); color: #fff; font-weight: 700; }
+.danger { color: var(--stop); border-color: var(--stop); }
+.samples button, .quiet { border-color: var(--track); font-size: .9rem; }
+:focus-visible { outline: 3px solid var(--hold); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.compose { padding: 1.5rem 0 2rem; }
+.compose .row { margin-top: .75rem; }
+.samples { display: flex; flex-wrap: wrap; gap: .5rem; }
+#error { color: var(--stop); font-weight: 700; }
+
+/* The route: stations on a track */
+.line { background: var(--panel); border-radius: 18px; padding: 1.5rem; }
+#route { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0; margin: 2rem 0 .5rem; }
+#route li { position: relative; padding-top: 3rem; }
+#route li::before { content: ""; position: absolute; top: 9px; left: 0; width: 100%; height: 10px; background: var(--track); transition: background .5s; }
+#route li:last-child::before { width: 28px; }
+#route li::after { content: ""; position: absolute; top: 0; left: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--panel); border: 6px solid var(--track); transition: .3s; }
+#route b { display: block; font-size: 1.4rem; }
+#route small { color: var(--muted); display: block; padding-right: .5rem; }
+#route li.done::before { background: var(--line); }
+#route li.done::after { border-color: var(--line); }
+#route li.current::after { border-color: var(--line); background: var(--line); animation: pulse 1.2s infinite; }
+#route li.hold::after { border-color: var(--hold); background: var(--ink); }
+#route li.skipped b, #route li.skipped small { opacity: .45; }
+#route li.skipped::before { background: var(--line); }
+@keyframes pulse { 50% { box-shadow: 0 0 0 9px #2447d833; } }
+#gate { margin-top: 1rem; padding: 1rem 1.25rem; background: #fff3d1; border-left: 10px solid var(--hold); border-radius: 6px; }
+#gate p { margin: 0 0 .75rem; font-size: 1.15rem; }
+#gate button { margin-right: .5rem; }
+blockquote { margin: 1.25rem 0 0; padding: 1rem 1.25rem; background: var(--ground); border-radius: 6px; font-size: 1.15rem; white-space: pre-wrap; }
+
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2.5rem; }
+#queue, #logs { list-style: none; padding: 0; }
+#queue li, #logs li { border-bottom: 1px solid var(--track); padding: .6rem 0; overflow-wrap: anywhere; }
+#queue button { border: 0; border-radius: 4px; padding: 0; text-align: left; }
+#queue button:hover { color: var(--line); }
+#logs pre { margin: .25rem 0 0; font-size: .85rem; white-space: pre-wrap; color: var(--muted); }
+.empty { color: var(--muted); }
+
+@media (max-width: 700px) {
+  .columns { grid-template-columns: 1fr; }
+  #route { grid-template-columns: 1fr; }
+  #route li { padding: 0 0 1.5rem 3rem; }
+  #route li::before { top: 0; left: 9px; width: 10px; height: 100%; }
+  #route li:last-child::before { width: 10px; height: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

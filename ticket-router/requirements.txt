@@ -1,0 +1,12 @@
+langchain
+langchain-groq
+langgraph
+langgraph-checkpoint-redis
+fastapi
+uvicorn
+celery[redis]
+redis
+psycopg[binary]
+rank-bm25
+fastembed
+python-dotenv

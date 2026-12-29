@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Switchyard: support ticket router</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <strong class="brand">Switchyard</strong>
+    <form id="keyForm" hidden>
+      <label for="key">Staff key</label>
+      <input id="key" type="password" autocomplete="off">
+      <button class="quiet">Sign in</button>
+    </form>
+  </header>
+
+  <main>
+    <section class="compose">
+      <h1>Send a ticket down the line.</h1>
+      <p>The agent plans a route, stops for your approval before money moves, then writes the reply.</p>
+      <form id="ticketForm">
+        <label for="text" class="sr-only">Ticket text</label>
+        <textarea id="text" rows="3" maxlength="2000" required placeholder="Describe the customer's problem"></textarea>
+        <div class="row">
+          <div class="samples" id="samples">
+            <button type="button" data-text="How do I reset my password?">Password help</button>
+            <button type="button" data-text="The app crashes when I open my cart.">App crash</button>
+            <button type="button" data-text="I was charged twice for order A123. Please refund Rs 499.">Double charge</button>
+          </div>
+          <button class="primary" id="send">Send ticket</button>
+        </div>
+      </form>
+      <p id="error" role="alert"></p>
+    </section>
+
+    <section class="line" aria-labelledby="routeTitle">
+      <div class="row">
+        <h2 id="routeTitle">Route</h2>
+        <span id="state" role="status">No ticket on the line</span>
+      </div>
+      <ol id="route">
+        <li data-step="plan"><b>Plan</b><small>Picks a tool</small></li>
+        <li data-step="approval"><b>Approve</b><small>Only for refunds</small></li>
+        <li data-step="act"><b>Act</b><small>Runs the tool</small></li>
+        <li data-step="reflect"><b>Reflect</b><small>Checks and replies</small></li>
+      </ol>
+      <div id="gate" hidden>
+        <p id="gateText"></p>
+        <button class="primary" data-approve="true">Approve refund</button>
+        <button class="danger" data-approve="false">Reject refund</button>
+      </div>
+      <blockquote id="reply" hidden></blockquote>
+    </section>
+
+    <div class="columns">
+      <section>
+        <h2>Recent tickets</h2>
+        <ul id="queue"><li class="empty">Send a ticket to start the queue.</li></ul>
+      </section>
+      <section>
+        <h2>Replay</h2>
+        <ol id="logs"><li class="empty">Choose a ticket to see each step.</li></ol>
+      </section>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
