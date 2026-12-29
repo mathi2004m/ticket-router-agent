@@ -3,6 +3,7 @@ services:
     name: ticket-router
     runtime: docker
     plan: free
+    rootDir: ticket-router
     healthCheckPath: /config
     envVars:
       - key: GROQ_API_KEY
